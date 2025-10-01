@@ -1,11 +1,26 @@
 <?php
 require 'config.php';
 if (!isset($_SESSION['user_id'])) { header('Location: /auth.php'); exit; }
-include 'templates/header.php';
-?>
-<main class="container" style="max-width:900px;margin:40px auto;padding:20px;">
-    <div style="background:#fff;border-radius:8px;box-shadow:0 2px 16px rgba(0,0,0,0.07);padding:32px;">
-        <h1 style="font-size:2rem;margin-bottom:16px;color:#24292f;">Explore</h1>
+?><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore - CodeNest</title>
+    <link rel="icon" href="/assets/logo.svg">
+    <style>
+        body { background: #f6f8fa; color: #24292f; font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+        .container { max-width: 600px; margin: 60px auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 16px rgba(0,0,0,0.07); padding: 40px 32px; }
+        .logo { display: flex; align-items: center; font-size: 28px; font-weight: 700; color: #0969da; margin-bottom: 24px; }
+        .logo img { margin-right: 10px; }
+        h1 { font-size: 2rem; margin-bottom: 16px; }
+        p { color: #57606a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <div class="logo"><img class="site-logo" src="/assets/logo.svg" alt="CodeNest logo" width="40" height="40" style="margin-right:8px;"><span>CodeNest</span></div>
+        <h1>Explore</h1>
         <p style="margin-bottom:28px;">Discover trending repositories and users on CodeNest.</p>
         <h2 style="font-size:1.2rem;margin-bottom:16px;">Trending Repositories</h2>
         <div style="display:grid;gap:20px;">
@@ -30,5 +45,5 @@ include 'templates/header.php';
         </div>
         <a href="dashboard.php" style="color:#0969da;text-decoration:underline;display:block;margin-top:32px;">&larr; Back to Dashboard</a>
     </div>
-</main>
-<?php include 'templates/footer.php'; ?>
+</body>
+</html>

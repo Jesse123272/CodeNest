@@ -840,8 +840,8 @@ if (isset($_GET['action'])) {
     <!-- Header -->
     <header class="header">
         <div class="header-container">
-            <a class="logo" id="logoToggle">
-                <i class="fas fa-code-branch"></i>
+            <a class="logo" id="logoToggle" href="/index.php" title="CodeNest">
+                <img class="site-logo" src="/assets/logo.svg" alt="CodeNest" width="40" height="40" style="margin-right:8px;">
                 CodeNest
             </a>
             <nav class="nav-links">

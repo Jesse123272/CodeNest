@@ -8,7 +8,14 @@
   <script src="/script.js" defer></script>
 </head>
 <body>
-  <header class="header sticky-header" role="banner">
+  <?php
+    // Allow pages to set $header_variant = 'white' before including this template
+    $header_classes = 'header sticky-header';
+    if (!empty($header_variant) && $header_variant === 'white') {
+      $header_classes .= ' header--white';
+    }
+  ?>
+  <header class="<?php echo $header_classes; ?>" role="banner">
     <div class="container header-container">
       <div style="display:flex;align-items:center;gap:16px;">
         <a id="logoToggle" href="/index.php" class="logo" title="CodeNest">
@@ -31,11 +38,11 @@
 
       <div class="auth-buttons">
         <?php if (!empty($_SESSION['user_id'])): ?>
-          <a href="/profile.php" class="btn btn-outline header-profile-link">
-            <img src="<?php echo (!empty($_SESSION['avatar']) && file_exists($_SESSION['avatar'])) ? htmlspecialchars($_SESSION['avatar']) : '/assets/user_icon.svg'; ?>" alt="Profile" width="28" height="28" class="header-avatar">
+          <a href="/profile.php" class="btn btn-outline" style="display:flex;align-items:center;gap:8px;">
+            <img src="<?php echo (!empty($_SESSION['avatar']) && file_exists($_SESSION['avatar'])) ? htmlspecialchars($_SESSION['avatar']) : '/assets/user_icon.svg'; ?>" alt="Profile" width="28" height="28" style="border-radius:50%;object-fit:cover;border:1px solid var(--border-light);background:var(--gray-light);">
             <span>Profile</span>
           </a>
-          <a href="/logout.php" class="btn btn-outline header-logout">Logout</a>
+          <a href="/logout.php" class="btn btn-outline" style="border-color:transparent;color:var(--text-primary);">Logout</a>
         <?php else: ?>
           <a href="/auth.php" class="btn btn-primary">Sign In</a>
         <?php endif; ?>

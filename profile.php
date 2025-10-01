@@ -137,6 +137,8 @@ $stmt = $pdo->prepare("SELECT * FROM repositories WHERE owner_id = ? ORDER BY up
 $stmt->execute([$user_id]);
 $repositories = $stmt->fetchAll();
 
+// Use white header variant for profile page for a more professional, light header
+$header_variant = 'white';
 include 'templates/header.php';
 ?>
 <main class="profile-container" style="max-width:900px;margin:40px auto 0;padding:0 16px;">
